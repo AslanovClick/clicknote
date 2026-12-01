@@ -1,0 +1,190 @@
+* {
+	box-sizing: border-box;
+	-webkit-tap-highlight-color: transparent;
+
+	&:focus {
+		outline: none;
+	}
+}
+* {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+}
+
+html{
+  height: 100%;
+  font-size: .83334vw;
+	color: #fff;
+	scroll-behavior: smooth;
+
+  @media (orientation: portrait) {
+    @media (max-width: 600px) {
+      font-size: 4.4vw;
+    }
+  }
+}
+:root{
+  --color: #F8FF13;
+}
+
+button {
+  outline: none;
+  border: none;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #F7F7F7;
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+
+  color: #000;
+
+  &.overflowHidden {
+    overflow: hidden;
+  }
+
+  &::-webkit-scrollbar {
+    width: .5em;
+  }
+   
+  &::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 em(2) rgba(0, 0, 0, 0.3);
+  }
+   
+  &::-webkit-scrollbar-thumb {
+    background-color: #AEAEAE;
+    border-radius: 5em;
+  }
+
+  overflow: hidden;
+  
+  @media (max-width: 500px) {
+    // height: auto;
+    // overflow: auto;
+  }
+}
+
+
+.body-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  display: block;
+  overflow: auto;
+  transition: background .2s ease-in-out;
+  background: var(--bgcolor-1);
+
+  --only-white: #ffffff;
+
+  --bgcolor-1: #F7F7F7;
+  --bgcolor-2: #ffffff;
+  --bgcolor-3: #ECECEC;
+  --bgcolor-4: #F2F2F2;
+  --bgcolor-5: #aeaeae;
+  --bgcolor-6: #fdfdfd;
+  --bgcolor-7: #eeeeee;
+  --bgcolor-8: #f1f1f1;
+  --bgcolor-9: #ebebeb;
+  --bgcolor-10: #efefef;
+
+  --bordercolor-1: #E6EDF9;
+  --bordercolor-2: #d6d6d6;
+
+  --text-color-1: #000000;
+  --text-color-2: #383838;
+  --text-color-3: #F4F7FE;
+  --text-color-4: #7E7E7E;
+  
+  &.darkmode {
+    --bgcolor-1: #080808;
+    --bgcolor-2: #000000;
+    --bgcolor-3: #131313;
+    --bgcolor-4: #0d0d0d;
+    --bgcolor-5: #515151;
+    --bgcolor-6: #020202;
+    --bgcolor-7: #111111;
+    --bgcolor-8: #0e0e0e;
+    --bgcolor-9: #141414;
+    --bgcolor-10: #101010;
+    
+    --bordercolor-1: #191206;
+    --bordercolor-2: #292929;
+
+    --text-color-1: #ffffff;
+    --text-color-2: #c7c7c7;
+    --text-color-3: #0b0801;
+    --text-color-4: #818181;
+  }
+}
+
+// .darkmode__anim {
+//   position: absolute;
+//   left: 0;
+//   top: 0;
+//   right: 0;
+//   bottom: 0;
+//   overflow: hidden;
+//   z-index: -9;
+//   opacity: 0;
+//   transition: opacity .2s ease-in-out;
+
+//   &.show {
+//     z-index: 999;
+//     opacity: 1;
+//   }
+
+//   &::after {
+//     content: '';
+//     position: absolute;
+//     left: em(-50);
+//     bottom: em(-50);
+//     background: #000;
+//     width: em(50);
+//     height: em(50);
+//     border-radius: 50%;
+//     z-index: 1001;
+//     transition: transform .6s ease-in-out, opacity .2s ease-in-out;
+//     pointer-events: none;
+//   }
+  
+//   &.enable::after {
+//     animation: darkmodeEnable 1.5s forwards ease-in-out;
+//   }
+  
+//   &.disable::after {
+//     animation: darkmodeDisable 1.5s forwards ease-in-out;
+//   }
+// }
+@keyframes darkmodeEnable {
+  0% {
+    opacity: 1;
+    transform: scale(0);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(100);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(100);
+  }
+}
+
+@keyframes darkmodeDisable {
+  0% {
+    transform: scale(100);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
